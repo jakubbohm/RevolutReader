@@ -96,7 +96,7 @@ Conventions for the run:
 ## 9. [close] Slice 3 — The waking-up screen shows the card waking the sleeping cloud
 
 - [x] 9.1 The scenario's test passes. Verify: green, including app-shell / The waking-up screen shows the card waking the sleeping cloud
-- [ ] 9.2 Docs (design.md D9):
+- [x] 9.2 Docs (design.md D9):
   - `docs/conventions/workflow.md` § 8, the copied files: the waking cloud, its path, byte for byte, put into the page inline, its hash pinned by a test, its generator kept in the design system;
   - the row for a design made in a Design of its own, in § 8's "Where a change starts" and in `.claude/rules/design.md`, only if the owner agreed to it at the review of this change;
   - `docs/software-factory/lessons.md` R-7, two notes dated 2026-11-28: a design from a canvas of its own enters through the design-system prompt; a generated, animated drawing is copied byte for byte, put inline and pinned by its hash.
