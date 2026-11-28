@@ -214,7 +214,7 @@ const slowWakes: { label: string; changes: Partial<Facts>; shows: object }[] = [
 ];
 
 test.each(slowWakes)(
-  "From 30 s, the waking-up screen is the slow one: $label",
+  "From 45 s, the waking-up screen is the slow one: $label",
   ({ changes, shows }) => {
     expect(shown(facts(changes))).toMatchObject({
       screen: "account",
