@@ -122,7 +122,7 @@ Conventions for the run:
 ## 14. [close] Acceptance green
 
 - [x] 14.1 All 5 frontend scenario tests of this change pass and the full suite is green. The traceability check passes (the 3 manual rows count), and `dotnet format whitespace --verify-no-changes` and the frontend checks are clean. Verify: each command's output
-- [ ] 14.2 Local check with `aspire start --isolated` (from the worktree; the Mock ASPSP), the owner looking in a desktop browser:
+- [x] 14.2 Local check with `aspire start --isolated` (from the worktree; the Mock ASPSP), the owner looking in a desktop browser:
   - with the API stopped (Aspire's proxy holds the request, as a cold start does), the waking-up screen shows the story, which plays as the storyboard shows;
   - at 45 s the slow sentence comes and the story goes on;
   - "Zkusit znovu" starts it over;
