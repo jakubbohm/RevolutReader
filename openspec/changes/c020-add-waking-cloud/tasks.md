@@ -78,9 +78,9 @@ Conventions for the run:
 
 ## 7. [unit] Slice 3 — The drawing
 
-- [ ] 7.1 `components/waking-cloud.svg` is the design system's file unchanged: its SHA-256 is `49ff39ff1d528e07ea5198a8170940bd15a52a942d54a8771679485f9f7e46ec` (`WakingCloud.test.tsx`). The implementer makes it green by copying the file the design-fetcher saved, unchanged (design.md D2)
-- [ ] 7.2 `WakingCloud` puts the file's drawing into the page inside a wrapper hidden from screen readers: the drawing is there (`viewBox` `0 28 300 184`), and no image or label of it is reachable by role
-- [ ] 7.3 `WakingUp` shows the drawing after its sentence and before its bar, in the normal and the slow variant
+- [x] 7.1 `components/waking-cloud.svg` is the design system's file unchanged: its SHA-256 is `49ff39ff1d528e07ea5198a8170940bd15a52a942d54a8771679485f9f7e46ec` (`WakingCloud.test.tsx`). The implementer makes it green by copying the file the design-fetcher saved, unchanged (design.md D2)
+- [x] 7.2 `WakingCloud` puts the file's drawing into the page inside a wrapper hidden from screen readers: the drawing is there (`viewBox` `0 28 300 184`), and no image or label of it is reachable by role
+- [x] 7.3 `WakingUp` shows the drawing after its sentence and before its bar, in the normal and the slow variant
 
 ## 8. [wiring] Slice 3 — The card's look
 

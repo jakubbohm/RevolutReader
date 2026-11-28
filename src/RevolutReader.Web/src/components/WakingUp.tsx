@@ -2,6 +2,7 @@ import * as Progress from "@radix-ui/react-progress";
 import { Moon, RefreshCw } from "lucide-react";
 import type { JSX } from "react";
 import { Button } from "./Button";
+import { WakingCloud } from "./WakingCloud";
 import { useWaitClock } from "./waitClock";
 
 export interface WakingUpProps {
@@ -43,6 +44,7 @@ export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
           ? "Trvá to déle než obvykle. Zkontroluj připojení, nebo to zkus znovu."
           : "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty."}
       </p>
+      <WakingCloud />
       <Progress.Root
         value={null}
         aria-label="Probouzení serveru"
