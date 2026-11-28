@@ -59,9 +59,9 @@ Conventions for the run:
 
 ## 4. [unit] Slice 2 — The slow mark
 
-- [ ] 4.1 With no answer to who is signed in, the waking-up screen is not slow at 44 s and is slow at 45 s (`useAccountScreen.test.ts`, the existing 30 s test moved to 45 s)
-- [ ] 4.2 After "Zkusit znovu" on the slow screen, the screen is not slow 44 s after the tap and is slow again at 45 s
-- [ ] 4.3 The slow body's test in `screenState.test.ts` names the 45 s mark in its title (it reads `Facts.wait`, not the clock)
+- [x] 4.1 With no answer to who is signed in, the waking-up screen is not slow at 44 s and is slow at 45 s (`useAccountScreen.test.ts`, the existing 30 s test moved to 45 s)
+- [x] 4.2 After "Zkusit znovu" on the slow screen, the screen is not slow 44 s after the tap and is slow again at 45 s
+- [x] 4.3 The slow body's test in `screenState.test.ts` names the 45 s mark in its title (it reads `Facts.wait`, not the clock)
 
 ## 5. [wiring] Slice 2 — 45 seconds
 

@@ -34,7 +34,7 @@ import {
 const WAKING_AFTER_MS = 1_500;
 
 /** How long it may go unanswered before the waking-up screen offers to try again (D2). */
-const SLOW_AFTER_MS = 30_000;
+const SLOW_AFTER_MS = 45_000;
 
 /**
  * How long a refresh may go unanswered before it counts as offline (D3): every balance read but the first load's own,
