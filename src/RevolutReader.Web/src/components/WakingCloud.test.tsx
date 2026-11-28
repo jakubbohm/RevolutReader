@@ -2,6 +2,13 @@ import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { cloudDrawing } from "../test/wakingCloud";
 import { WakingCloud } from "./WakingCloud";
+/**
+ * The copy's text as Vite's `?raw` reads it: the file's bytes decoded as UTF-8, nothing else changed (line endings and a
+ * byte-order mark stay). Encoding it again gives back the very bytes of a valid UTF-8 file, which the drawing is; any
+ * other byte would decode to a replacement character and so change the hash. A missing copy fails this file at load, as
+ * it fails `WakingCloud`'s own import of it and so every test file that reaches `WakingUp`.
+ */
+import copy from "./waking-cloud.svg?raw";
 
 // The waking cloud (c020 design.md D2, D3): the design system's assets/Waking cloud/waking-cloud.svg, copied byte for byte
 // next to this component and put into the page inline, hidden from screen readers.
@@ -12,18 +19,6 @@ import { WakingCloud } from "./WakingCloud";
  */
 const DESIGN_SYSTEM_FILE_SHA256 =
   "49ff39ff1d528e07ea5198a8170940bd15a52a942d54a8771679485f9f7e46ec";
-
-/**
- * The copy's text as Vite's `?raw` reads it: the file's bytes decoded as UTF-8, nothing else changed (line endings and a
- * byte-order mark stay). Encoding it again gives back the very bytes of a valid UTF-8 file, which the drawing is; any
- * other byte would decode to a replacement character and so change the hash. Through a glob, so a missing copy is this
- * test's failure rather than an import error of the whole file.
- */
-const copies = import.meta.glob<string>("./waking-cloud.svg", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
 
 async function sha256Hex(text: string): Promise<string> {
   const digest = await globalThis.crypto.subtle.digest(
@@ -36,13 +31,7 @@ async function sha256Hex(text: string): Promise<string> {
 }
 
 test("components/waking-cloud.svg is the design system's file unchanged", async () => {
-  const copy = copies["./waking-cloud.svg"];
-  expect(
-    copy,
-    "components/waking-cloud.svg, the copy of the design system's file",
-  ).toBeTypeOf("string");
-
-  expect(await sha256Hex(copy!)).toBe(DESIGN_SYSTEM_FILE_SHA256);
+  expect(await sha256Hex(copy)).toBe(DESIGN_SYSTEM_FILE_SHA256);
 });
 
 // D3: the file carries role="img" and its aria-label for use on its own; the wrapper's aria-hidden hides both, so the
