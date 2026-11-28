@@ -109,7 +109,7 @@ Conventions for the run:
 
 ## 11. [close] Slice 4 — The cloud's story goes on when the wake turns slow
 
-- [ ] 11.1 The scenario's test passes, as expected after slice 3, and is proven by a mutation: with `WakingCloud` keyed by `slow`, it fails. Verify: green, including app-shell / The cloud's story goes on when the wake turns slow; the mutation's red result in `.tdd-state.md`
+- [x] 11.1 The scenario's test passes, as expected after slice 3, and is proven by a mutation: with `WakingCloud` keyed by `slow`, it fails. Verify: green, including app-shell / The cloud's story goes on when the wake turns slow; the mutation's red result in `.tdd-state.md`
 
 ## 12. [unit] Slice 5 — A new story on "Zkusit znovu"
 
