@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **The figures come from the wait measured on 2026-11-28** (D1): the sentence says "asi půl minuty" (median 28.2 s), and the slow variant appears after 45 s (every normal wait ended by 39 s; 30 s caught 15 of 41). Both are the owner's decisions.
+- **The figures come from the wait measured on 2026-11-28** (D1): the sentence says "asi půl minuty" (median 28.2 s), and the slow variant appears after 45 s (every normal wait had its data by 39 s; 15 of 41 had it only after 30 s). Both are the owner's decisions.
 - **The drawing is one file copied byte for byte** (D2): `src/RevolutReader.Web/src/components/waking-cloud.svg` is the design system's `assets/Waking cloud/waking-cloud.svg`, and a test pins its SHA-256. A later change to the drawing is a new copy and a new hash, never an edit. Its source, the generator, stays in the design system.
 - **Put into the page inline at build time** (D3): Vite's `?raw` import, inserted by a new `WakingCloud` component inside a wrapper hidden from screen readers. Inline because a CSS animation starts when its element is inserted, and the drawing's own media queries then follow the page (dark mode, reduced motion). Every one of its rules, animations and ids carries the `tpm-` or `cl-` prefix (checked), so nothing leaks into the app's styles.
 - **The story's restart rules sit in `WakingUp`** (D5): the drawing mounts with the card and stays through the slow variant. "Zkusit znovu" gives it a new key before calling `onRetry`. Tests check it by the drawing element's identity, since jsdom runs no animation.
@@ -45,11 +45,11 @@ The owner decided (2026-11-28):
 - **The sentence:** "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty."
   - Alternatives: "asi 25 sekund", which fits her two waits but 34 of the 41 waits were longer; keeping "asi 20 sekund", which every wait exceeded.
 - **The slow mark: 45 s** (`SLOW_AFTER_MS = 45_000`). "Zkusit znovu" starts the 45 s over.
-  - On this data, 1 of the 41 normal waits would have seen it (the 48.8 s one, Azure's slow start), and every normal wait ended by 39 s.
+  - On this data, only the 48.8 s wait (Azure's slow start) could have reached it, and every normal wait had its data by 39 s. Both figures run to the data. The slow mark watches only the first request, `GET /api/me`, whose answer comes before the first reads end (they took a median 2.4 s from that request's start), so its margin over the normal waits is a little more than 6 s (ADR-0006's 2026-11-28 note). The logs hold that request's answer too, but it was not counted separately.
   - Alternatives:
     - 40 s, which leaves only 1 s of margin;
     - 50 s or 60 s, which make a broken wait longer to notice; 60 s would match the refresh's limit;
-    - keeping 30 s, which misleads in more than 1 in 3 normal waits.
+    - keeping 30 s, which sits inside the normal spread: more than 1 in 3 normal waits had their data only after 30 s (somewhat fewer saw its message, since it watches only `GET /api/me`).
 
 ### D2. The drawing is a copied file, pinned by its hash
 
@@ -86,7 +86,7 @@ The owner decided (2026-11-28):
 
 - **It starts when the screen appears:** `WakingCloud` mounts with `WakingUp`.
 - **It goes on when the wait turns slow:** `slow` only re-renders `WakingUp`. React leaves an unchanged `dangerouslySetInnerHTML` alone, and `AccountScreen` keeps the same `WakingUp` for "waking" and "waking slow".
-- **"Zkusit znovu" starts it over:** `WakingUp` keeps a story counter and passes it to `WakingCloud` as its `key`. A tap raises the counter, so React inserts a new drawing, and then `WakingUp` calls `onRetry`. This is the design system's reference behaviour ("the component restarts the mascot's story itself").
+- **"Zkusit znovu" starts it over:** `WakingUp` keeps a story counter and passes it to `WakingCloud` as its `key`. A tap raises the counter and calls `onRetry`, in the same handler. The next render, which also carries the question's own state changes, inserts a new drawing, so inside `onRetry` the drawing is still the old one. This is the design system's reference behaviour ("the component restarts the mascot's story itself").
 - **How it is verified:** jsdom runs no animation, so the tests compare the drawing's element. They find it with the kit's `cloudDrawing()`: the same element means the story went on; a new one means it started over. The animation itself is the manual rows' (D8).
 
 ### D6. The card's look
@@ -135,7 +135,7 @@ Three rows in `tests/manual-scenarios.md`, run on the owner's iPhone, in the Hom
 - **`.claude/rules/design.md`:** no change, since the row was declined.
 - **`docs/software-factory/lessons.md`:**
   - **R-7 gets two notes:** a design made in a canvas of its own enters the loop through the design-system prompt; a generated, animated drawing lives in the design system with its generator, and the app copies the generated file byte for byte, puts it into the page inline and pins its hash.
-  - **A new R-109:** how to set the moment a waiting screen says "longer than usual". It comes from the measured spread of normal waits, above the slowest normal one with a margin, not from the typical wait. The wait is measured as the user sees it, from the platform's scale-out event to the last first read, because the server's own request times miss its start-up.
+  - **A new R-109:** how to set the moment a waiting screen says "longer than usual". It comes from the measured spread of normal waits, above the slowest normal one with a margin, not from the typical wait. The wait is measured from the platform's scale-out event, because the server's own request times miss its start-up: for the stated usual wait to the last first read, as the user sees it; for the mark to the answer of the request it watches.
 - **`creating-handover-package.md` § Inventory:** no change. Its Design rows already cite R-7, and the drawing is this app's, not a reusable artifact.
 - **`CLAUDE.md`:** no command changes.
 
@@ -195,7 +195,7 @@ export function cloudDrawing(): Element | null;
 | The drawing hidden from screen readers | `WakingCloud` (the wrapper's `aria-hidden`) |
 | The story starts when the screen appears | `WakingCloud` mounted with `WakingUp`; the drawing's animations start at insertion |
 | The story goes on when the wait turns slow | `WakingUp` (the same `WakingCloud` across `slow`); `AccountScreen` (the same `WakingUp` for both bodies) |
-| "Zkusit znovu" starts the story over | `WakingUp` (a new key, then `onRetry`) |
+| "Zkusit znovu" starts the story over | `WakingUp` (a new key and `onRetry` in one tap) |
 | Dark colours; standing still under reduced motion | the drawing's own styles (the design system's file) |
 | The copy is the design system's file, unchanged | `WakingCloud.test.tsx` (its SHA-256) |
 

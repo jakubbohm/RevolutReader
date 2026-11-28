@@ -13,7 +13,7 @@ When the app's first request, asking who is signed in, has no answer after 1.5 s
 ## REMOVED Requirements
 
 ### Requirement: A slow wake offers to try again
-**Reason**: The slow variant moves from 30 to 45 seconds: 15 of 41 normal waits passed 30 seconds, and none passed 39 (measured 2026-11-28, design.md D1). Its scenario's name holds the 30 seconds, and a modified requirement keeps its scenarios' names (OpenSpec 1.14.3), so the requirement is replaced.
+**Reason**: The slow variant moves from 30 to 45 seconds: 15 of 41 normal waits had their data only after 30 seconds, and every one had it by 39 (measured 2026-11-28 to the data, design.md D1). Its scenario's name holds the 30 seconds, and a modified requirement keeps its scenarios' names (OpenSpec 1.14.3), so the requirement is replaced.
 **Migration**: "A wake that takes unusually long offers to try again" below, with its scenario "A slow wake offers to try again after 45 seconds".
 
 ## ADDED Requirements
@@ -53,7 +53,7 @@ Between its sentence and its bar, the waking-up screen SHALL show the app's card
 - **GIVEN** the server sleeps
 - **WHEN** the app is opened from the iPhone's Home Screen and shows the waking-up screen
 - **THEN** the card knocks on the sleeping cloud, shakes it, rings the alarm clock and facepalms, as the design's storyboard shows, and the cloud turns grey when it grumbles
-- **AND** from 26 seconds the cloud keeps nodding off and jerking awake, until the data takes the screen's place
+- **AND** from 26 seconds into the story, about 27.5 seconds after opening, the cloud keeps nodding off and jerking awake, until the data takes the screen's place
 
 #### Scenario: In dark mode the cloud takes its dark colours
 - **GIVEN** the iPhone is in dark mode

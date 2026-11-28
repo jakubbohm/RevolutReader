@@ -17,7 +17,7 @@
   - The measurement ([#121, 2026-11-28](https://github.com/jakubbohm/RevolutReader/issues/121#issuecomment-7238692910)) covered every app opening that woke the server in the workspace's 30 days: 41 openings. It timed each from the moment Azure noticed the request to the moment both first reads had landed.
   - The median is 28.2 s and the middle half 25.4–30.6 s. Every normal wait ended by 39 s, and the slowest took 48.8 s (Azure took 41 s to start the container).
   - The screen says "asi 20 sekund", yet all 41 waits took longer.
-- **The slow variant misleads.** It appears at 30 s, which 15 of the 41 normal waits passed. It then tells the daughter to check her connection, and its "Zkusit znovu" cannot make a starting server answer sooner.
+- **The slow variant misleads.** It appears at 30 s, inside the normal spread: 15 of the 41 normal waits had their data only after 30 s (it watches only the first request, so somewhat fewer saw it; design.md D1). It then tells the daughter to check her connection, and its "Zkusit znovu" cannot make a starting server answer sooner.
 - **The wait should be fun rather than tedious** (the owner). A design session made the story in a canvas of its own, version B of two, chosen by the owner ([canvas B](https://claude.ai/artifact/RtSpAdEQRt2riK9gwftuZs); the issue explains why version A was rejected). The design loop then brought the design system and the Screens design up to it (workflow.md § 8, 2026-11-28).
 
 The owner decided, 2026-11-28, in this change's explore: the sentence "asi půl minuty"; the slow variant after 45 s; the drawing copied unchanged from the design system and put into the page inline (design.md D1–D3).
@@ -33,7 +33,7 @@ The owner decided, 2026-11-28, in this change's explore: the sentence "asi půl 
   - It follows the phone's dark mode, and under reduced motion it stands still on the cloud yawning. Both come from the drawing's own styles.
 - **The card's spacing** as the design system now has it: padding 28 pt at the top, 16 pt at the sides and 24 pt at the bottom; 8 pt between items; the bar with 4 pt more above it and 8 pt below (D6).
 - **The drawing is one file copied unchanged:** `src/RevolutReader.Web/src/components/waking-cloud.svg`, byte for byte the design system's `assets/Waking cloud/waking-cloud.svg`. A test pins its SHA-256, so an accidental edit fails the build (D2).
-- **Records** (D9): a dated note in ADR-0006; workflow.md § 8 (the waking cloud among the copied files; a design made in a canvas of its own enters through the design-system prompt, the owner's call); `tests/manual-scenarios.md` (three rows); lessons R-7 (two notes) and R-109.
+- **Records** (D9): a dated note in ADR-0006; workflow.md § 8 (the waking cloud among the copied files; a row for a design made in a canvas of its own was proposed and declined by the owner, 2026-11-28, design.md D9); `tests/manual-scenarios.md` (three rows); lessons R-7 (two notes) and R-109.
 
 ## Capabilities
 
@@ -69,7 +69,7 @@ None.
   - `scenarios/app-shell.test.tsx`: two scenarios rewritten and three added.
   - `components/WakingUp.test.tsx` and a new `components/WakingCloud.test.tsx`.
   - `tests/manual-scenarios.md`: three rows.
-- **Docs:** ADR-0006 (note); `docs/conventions/workflow.md` § 8; `.claude/rules/design.md` (if § 8's new line is agreed); `docs/software-factory/lessons.md` R-7 and R-109.
+- **Docs:** ADR-0006 (note); `docs/conventions/workflow.md` § 8 (`.claude/rules/design.md` unchanged: § 8's proposed row was declined); `docs/software-factory/lessons.md` R-7 and R-109.
 - **The bundle:** about 54 kB more JavaScript, about 9 kB gzipped (the drawing as a string).
 - **Backend, API contract, infrastructure, settings:** none.
 - **Users:** the phones take the new app at their next opening (vite-plugin-pwa, `skipWaiting`). Nothing is stored or migrated.
