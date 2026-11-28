@@ -117,7 +117,7 @@ Conventions for the run:
 
 ## 13. [close] Slice 5 — "Zkusit znovu" starts the cloud's story over
 
-- [ ] 13.1 The scenario's test passes. Verify: green, including app-shell / "Zkusit znovu" starts the cloud's story over
+- [x] 13.1 The scenario's test passes. Verify: green, including app-shell / "Zkusit znovu" starts the cloud's story over
 
 ## 14. [close] Acceptance green
 
