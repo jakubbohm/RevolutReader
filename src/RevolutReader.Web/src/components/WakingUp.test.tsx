@@ -87,6 +87,22 @@ test.each([
   },
 );
 
+// c020 design.md D5: the cloud's story goes on when the wait turns slow, and back. jsdom runs no animation, so the story
+// is read by the drawing's element: the same element means it went on, a new one that it started over.
+test("WakingUp keeps the same drawing element when slow turns true, and when it turns false again", () => {
+  const { rerender } = render(<WakingUp slow={false} onRetry={() => {}} />);
+  const first = cloudDrawing();
+  expect(first, "the waking cloud's drawing").not.toBeNull();
+
+  rerender(<WakingUp slow={true} onRetry={() => {}} />);
+  expect(cloudDrawing(), "the same drawing in the slow variant").toBe(first);
+
+  rerender(<WakingUp slow={false} onRetry={() => {}} />);
+  expect(cloudDrawing(), "the same drawing back in the normal variant").toBe(
+    first,
+  );
+});
+
 // c019 design.md D9: the bar runs on the one wait clock (./waitClock.ts), `animate-wait-bar` with the document
 // timeline's phase set as its delay when it mounts, kept while it runs; the time is the kit's stand-in.
 test("WakingUp's bar runs animate-wait-bar with the delay set at mount", () => {

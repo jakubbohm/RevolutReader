@@ -105,7 +105,7 @@ Conventions for the run:
 
 ## 10. [unit] Slice 4 — The story through the slow variant
 
-- [ ] 10.1 `WakingUp` keeps the same drawing element when `slow` turns true, and when it turns false again (expected green on arrival)
+- [x] 10.1 `WakingUp` keeps the same drawing element when `slow` turns true, and when it turns false again (expected green on arrival)
 
 ## 11. [close] Slice 4 — The cloud's story goes on when the wake turns slow
 
