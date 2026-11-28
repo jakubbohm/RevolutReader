@@ -51,7 +51,7 @@ Conventions for the run:
 
 ## 2. [unit] Slice 1 — The sentence
 
-- [ ] 2.1 The waking-up screen is announced as a status with "Server se probouzí", the sentence "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty." and an indeterminate bar (`WakingUp.test.tsx`, the existing test's sentence)
+- [x] 2.1 The waking-up screen is announced as a status with "Server se probouzí", the sentence "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty." and an indeterminate bar (`WakingUp.test.tsx`, the existing test's sentence)
 
 ## 3. [close] Slice 1 — A sleeping server shows the waking-up screen after 1.5 seconds
 

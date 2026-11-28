@@ -41,7 +41,7 @@ export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
       <p className="text-body text-ink-muted">
         {slow
           ? "Trvá to déle než obvykle. Zkontroluj připojení, nebo to zkus znovu."
-          : "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi 20 sekund."}
+          : "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty."}
       </p>
       <Progress.Root
         value={null}
