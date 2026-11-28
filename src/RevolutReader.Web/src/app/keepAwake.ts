@@ -1,8 +1,8 @@
 import type { Network } from "./updates";
 
 // Keeping the server awake while the app is on screen (c009 design.md D9; ADR-0006): the container app scales to zero
-// after a 300 s cool-down, and a wake takes about 20 s, so the app asks the health check (anonymous, no bank, no storage)
-// often enough to keep it up while someone is looking at it, and stops when nobody is.
+// after a 300 s cool-down, and a wake takes about half a minute (ADR-0006, 2026-11-28), so the app asks the health check
+// (anonymous, no bank, no storage) often enough to keep it up while someone is looking at it, and stops when nobody is.
 
 /** How often the app asks the health check while on screen: under the container app's 300 s cool-down. */
 export const PING_EVERY_MS = 240_000;

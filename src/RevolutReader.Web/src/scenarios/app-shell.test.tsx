@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { isInaccessible, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect } from "vitest";
 import { errorBanner, warningBanner } from "../test/banners";
@@ -25,11 +25,12 @@ import {
   serverError,
   signedIn,
 } from "../test/server";
+import { cloudDrawing } from "../test/wakingCloud";
 
 const LUCIE = signedIn("Lucie Nováková", "lucie@example.com");
 const WAKING_UP = "Server se probouzí";
 const WAKING_UP_SENTENCE =
-  "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi 20 sekund.";
+  "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty.";
 const SLOW_WAKE =
   "Trvá to déle než obvykle. Zkontroluj připojení, nebo to zkus znovu.";
 const OFFLINE_NOTHING_STORED =
@@ -72,7 +73,7 @@ scenario(
   async () => {
     startTestClock();
     renderApp("iPhone Home Screen", {
-      whoIsSignedIn: after(20 * SECOND, LUCIE),
+      whoIsSignedIn: after(28 * SECOND, LUCIE),
       balance: balance(286.4),
     });
 
@@ -82,7 +83,7 @@ scenario(
     expect(screen.getByText(WAKING_UP)).toBeInTheDocument();
     expect(screen.getByText(WAKING_UP_SENTENCE)).toBeInTheDocument();
 
-    await timePasses(20 * SECOND - 1.5 * SECOND);
+    await timePasses(28 * SECOND - 1.5 * SECOND);
     expect(screen.getByText("286,40 €")).toBeInTheDocument();
     expect(screen.queryByText(WAKING_UP)).not.toBeInTheDocument();
   },
@@ -90,7 +91,7 @@ scenario(
 
 scenario(
   "app-shell",
-  "A slow wake offers to try again after 30 seconds",
+  "A slow wake offers to try again after 45 seconds",
   async () => {
     startTestClock();
     const app = renderApp("iPhone Home Screen", {
@@ -98,8 +99,16 @@ scenario(
     });
     const user = userOnTheTestClock();
 
-    await timePasses(29 * SECOND);
-    expect(screen.queryByText(SLOW_WAKE)).not.toBeInTheDocument();
+    await timePasses(44 * SECOND);
+    expect(screen.getByText(WAKING_UP)).toBeInTheDocument();
+    expect(
+      screen.queryByText(SLOW_WAKE),
+      "the slow sentence before 45 seconds",
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Zkusit znovu" }),
+      '"Zkusit znovu" before 45 seconds',
+    ).not.toBeInTheDocument();
     await timePasses(SECOND);
 
     expect(screen.getByText(WAKING_UP)).toBeInTheDocument();
@@ -109,6 +118,83 @@ scenario(
     await user.click(retry);
     await timePasses(0);
     expect(app.timesSent("GET /api/me")).toBe(2);
+  },
+);
+
+scenario(
+  "app-shell",
+  "The waking-up screen shows the card waking the sleeping cloud",
+  async () => {
+    startTestClock();
+    renderApp("iPhone Home Screen", {
+      whoIsSignedIn: after(28 * SECOND, LUCIE),
+      balance: balance(286.4),
+    });
+
+    await timePasses(1.5 * SECOND);
+
+    const drawing = theCloudsDrawing();
+    const wakingUp = wakingUpScreen();
+    expect(wakingUp.contains(drawing), "the drawing is on the card").toBe(true);
+    const sentence = within(wakingUp).getByText(WAKING_UP_SENTENCE);
+    const bar = within(wakingUp).getByRole("progressbar");
+    expect(
+      standsBelow(drawing, sentence),
+      "the drawing stands below the sentence",
+    ).toBe(true);
+    expect(standsBelow(bar, drawing), "the bar stands below the drawing").toBe(
+      true,
+    );
+
+    expect(
+      isInaccessible(drawing),
+      "a screen reader does not meet the drawing",
+    ).toBe(true);
+    expect(
+      within(wakingUp).queryAllByRole("img"),
+      "the images a screen reader meets on the waking-up screen",
+    ).toEqual([]);
+  },
+);
+
+scenario(
+  "app-shell",
+  "The cloud's story goes on when the wake turns slow",
+  async () => {
+    startTestClock();
+    renderApp("iPhone Home Screen", { whoIsSignedIn: noAnswerYet });
+
+    await timePasses(1.5 * SECOND);
+    const underWay = theCloudsDrawing();
+    expect(screen.queryByText(SLOW_WAKE)).not.toBeInTheDocument();
+
+    await timePasses(45 * SECOND - 1.5 * SECOND);
+    expect(screen.getByText(SLOW_WAKE)).toBeInTheDocument();
+
+    expect(cloudDrawing(), "the same drawing, its story going on").toBe(
+      underWay,
+    );
+  },
+);
+
+scenario(
+  "app-shell",
+  '"Zkusit znovu" starts the cloud\'s story over',
+  async () => {
+    startTestClock();
+    renderApp("iPhone Home Screen", { whoIsSignedIn: noAnswerYet });
+    const user = userOnTheTestClock();
+    await timePasses(45 * SECOND);
+    const retry = screen.getByRole("button", { name: "Zkusit znovu" });
+    const before = theCloudsDrawing();
+
+    await user.click(retry);
+    await timePasses(0);
+
+    const afterTheTap = theCloudsDrawing();
+    expect(afterTheTap, "a new drawing, its story started over").not.toBe(
+      before,
+    );
   },
 );
 
@@ -302,6 +388,36 @@ scenario(
     expect(app.timesSent(HEALTH_CHECK), "as soon as someone taps").toBe(9);
   },
 );
+
+/** The drawing of the card and the sleeping cloud, which must be on the screen. */
+function theCloudsDrawing(): Element {
+  const drawing = cloudDrawing();
+  if (drawing === null)
+    throw new Error(
+      "No drawing of the card and the sleeping cloud is on the screen.",
+    );
+  return drawing;
+}
+
+/** The waking-up screen: the status, as assistive technology hears it, that says the server is waking up. */
+function wakingUpScreen(): HTMLElement {
+  const status = screen
+    .getAllByRole("status")
+    .find((element) => within(element).queryByText(WAKING_UP) !== null);
+  if (status === undefined)
+    throw new Error(`No status saying "${WAKING_UP}" is on the screen.`);
+  return status;
+}
+
+/**
+ * Whether `element` stands below `other` in the order the screen reads, neither inside the other: a descendant also
+ * follows its ancestor, so only the bare "following" position counts.
+ */
+function standsBelow(element: Element, other: Element): boolean {
+  return (
+    other.compareDocumentPosition(element) === Node.DOCUMENT_POSITION_FOLLOWING
+  );
+}
 
 /** Text as one reads it, with no regard to how it is spaced or split into elements. */
 function textOf(...parts: (HTMLElement | string)[]): string {

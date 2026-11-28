@@ -457,6 +457,45 @@ test("A first question that fails with no answer after 1.5 s does not count as a
   });
 });
 
+// c020 design.md D1: the slow mark is 45 s, set from the wait measured on 2026-11-28 (every normal wait ended by 39 s).
+test("With no answer to who is signed in, the waking-up screen is not slow at 44 s and is slow at 45 s", async () => {
+  startTestClock();
+  answerWith({ whoIsSignedIn: noAnswerYet });
+  const { result } = renderHook(() => useAccountScreen());
+
+  await timePasses(44 * SECOND);
+  expect(result.current.shown, "at 44 s").toMatchObject({ body: "waking" });
+  await timePasses(SECOND);
+
+  expect(result.current.shown, "at 45 s").toMatchObject({
+    body: "waking slow",
+  });
+});
+
+// c020 design.md D1: "Zkusit znovu" on the slow waking-up screen starts the 45 s over.
+test('After "Zkusit znovu" on the slow screen, the screen is not slow 44 s after the tap and is slow again at 45 s', async () => {
+  startTestClock();
+  answerWith({ whoIsSignedIn: noAnswerYet });
+  const { result } = renderHook(() => useAccountScreen());
+  await timePasses(45 * SECOND);
+  expect(result.current.shown, "slow before the tap").toMatchObject({
+    body: "waking slow",
+  });
+
+  act(() => {
+    result.current.retry();
+  });
+  await timePasses(44 * SECOND);
+  expect(result.current.shown, "44 s after the tap").toMatchObject({
+    body: "waking",
+  });
+  await timePasses(SECOND);
+
+  expect(result.current.shown, "45 s after the tap").toMatchObject({
+    body: "waking slow",
+  });
+});
+
 // D3, "Asking again who is signed in" (code review of PR #59, finding 8; the owner's choice, 2026-11-09): the moment
 // the repeated question starts, the screen's problem goes, and the screen shows what it has (the stored balance in its
 // default state) with no waking-up screen; the question has the 60 s cap, then ends as offline again.

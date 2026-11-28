@@ -3,7 +3,7 @@ import { vi } from "vitest";
 import { cryptoWorkFinished, cryptoWorkUnderWay } from "./cryptoWork";
 
 /**
- * The test's clock (c009 design.md D8, § Risks), for scenarios that wait: the 1.5 s, 30 s and 60 s marks, the 4-minute
+ * The test's clock (c009 design.md D8, § Risks), for scenarios that wait: the 1.5 s, 45 s and 60 s marks, the 4-minute
  * keep-alive, the 30 idle minutes, and times shown relative to now ("před 2 min"). Vitest's fake timers drive
  * `setTimeout`, `setInterval` and `Date`; nothing else is faked, so React's own scheduling, the fake IndexedDB and the
  * fake server's immediate answers keep running on the real event loop (`realTurn`) without the clock moving.

@@ -47,7 +47,7 @@ export interface Facts {
   confirmed: boolean;
   /** A balance read under way. */
   reading: "no" | "first" | "refresh";
-  /** The first load's wait: under 1.5 s, from 1.5 s, from 30 s. */
+  /** The first load's wait: under 1.5 s, from 1.5 s, from 45 s. */
   wait: "short" | "long" | "slow";
   /**
    * The first answer took 1.5 s or more, and the first reads, the balance's and the list's newest page, have not both
@@ -157,7 +157,7 @@ function bodyOf(
 
 /**
  * The waking-up screen, as the first load sees it (D2); `null` when the server is not waking. Who is signed in has had
- * no answer for 1.5 s or more: waking, and from 30 s the slow one, which offers to try again. Or it took that long,
+ * no answer for 1.5 s or more: waking, and from 45 s the slow one, which offers to try again. Or it took that long,
  * and a first read still runs, the balance's or the list's newest page (c010 design.md D8): the waking-up screen stays
  * until they have come, never a placeholder. A refresh never shows it (D3).
  */
