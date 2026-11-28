@@ -103,10 +103,10 @@ test("WakingUp keeps the same drawing element when slow turns true, and when it 
   );
 });
 
-// c020 design.md D5: "Zkusit znovu" starts the cloud's story over: WakingUp gives the drawing a new key, so React inserts
-// a new element, and calls onRetry. Here the variant stays slow after the tap, so only WakingUp itself can have put the
-// new drawing in.
-test('"Zkusit znovu" puts a new drawing element into the card, and then calls onRetry once', async () => {
+// c020 design.md D5: "Zkusit znovu" starts the cloud's story over: in the same tap WakingUp gives the drawing a new key
+// and calls onRetry, and the render that follows inserts a new element. Here the variant stays slow after the tap, so
+// only WakingUp itself can have put the new drawing in.
+test('"Zkusit znovu" calls onRetry once, and the next render puts a new drawing element into the card', async () => {
   let retries = 0;
   render(
     <WakingUp
