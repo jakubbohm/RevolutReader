@@ -142,8 +142,8 @@ interface Wake {
  * read returned: a balance an intake shows in its place is not. Any other outcome of a read, and every return to the
  * screen (an opening), clears it; "Obnovit" and coming back online leave it as it is.
  * What it learns becomes `Facts`, and the screen is what `shown` makes of them. The first question's wait: from 1.5 s
- * without an answer it is long, and an answer that took that long woke the server; from 30 s it is slow, and "Zkusit
- * znovu" asks again and starts the 30 s over (D2). The first load has no other cap (D3).
+ * without an answer it is long, and an answer that took that long woke the server; from 45 s it is slow, and "Zkusit
+ * znovu" asks again and starts the 45 s over (D2). The first load has no other cap (D3).
  *
  * Notifications' balances are taken in (`takeInNotificationBalances`, c019 design.md D5, D6) at a launch, from the
  * page's address and the notifications the phone still shows; at every return to the screen, from both; and at every
@@ -199,7 +199,7 @@ export function useAccountScreen(): AccountScreenModel {
   const firstAnswered = useRef(false);
   /** The first question had no answer after `WAKING_AFTER_MS`: the server was asleep. */
   const firstAnswerLate = useRef(false);
-  /** The 30 s mark's timer, started over by "Zkusit znovu" on the slow waking-up screen. */
+  /** The 45 s mark's timer, started over by "Zkusit znovu" on the slow waking-up screen. */
   const slowMark = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   /** Set the moment the question starts, so a second one asked for in the same turn sees it (state would not yet). */
   const askUnderWay = useRef(false);
@@ -468,7 +468,7 @@ export function useAccountScreen(): AccountScreenModel {
    * Asks who is signed in again, after the first question found the phone offline or got an unexpected answer, and takes
    * in the answer; nothing when a question is under way (D3, "Asking again who is signed in"). The moment it starts,
    * the screen's problem goes, and the screen shows what it has, the stored balance in its default state or the empty
-   * frame: who is signed in is unknown again, with a short wait, so no waking-up screen (the 1.5 s and 30 s marks belong
+   * frame: who is signed in is unknown again, with a short wait, so no waking-up screen (the 1.5 s and 45 s marks belong
    * to the first load). With no answer after `REFRESH_LIMIT_MS` it is aborted, and so ends as offline. For a signed-in
    * user the balance read follows, with the refresh's limit.
    */
@@ -499,7 +499,7 @@ export function useAccountScreen(): AccountScreenModel {
     [takeInAnswer],
   );
 
-  /** From 30 s without the first answer, the waking-up screen is the slow one (D2). */
+  /** From 45 s without the first answer, the waking-up screen is the slow one (D2). */
   const markSlowIfUnanswered = useCallback((): void => {
     if (!firstAnswered.current) setWait("slow");
   }, []);
@@ -582,7 +582,7 @@ export function useAccountScreen(): AccountScreenModel {
 
   /**
    * "Zkusit znovu" on the slow waking-up screen (D2): the first question is sent again, the one still unanswered given
-   * up, and the 30 s start over; the page is never reloaded.
+   * up, and the 45 s start over; the page is never reloaded.
    */
   const askAgainAfterASlowWake = useCallback(async (): Promise<void> => {
     setWait("long");

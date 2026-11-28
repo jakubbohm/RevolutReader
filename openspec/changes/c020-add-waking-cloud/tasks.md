@@ -65,7 +65,7 @@ Conventions for the run:
 
 ## 5. [wiring] Slice 2 — 45 seconds
 
-- [ ] 5.1 `SLOW_AFTER_MS = 45_000`. The comments in `useAccountScreen.ts`, `screenState.ts` and `WakingUp.tsx` that name the 30 s mark name 45 s. Verify: group 4 green; `grep -rn "30 s\|30_000" src/RevolutReader.Web/src/app src/RevolutReader.Web/src/components` finds no slow mark
+- [x] 5.1 `SLOW_AFTER_MS = 45_000`. The comments in `useAccountScreen.ts`, `screenState.ts` and `WakingUp.tsx` that name the 30 s mark name 45 s. Verify: group 4 green; `grep -rn "30 s\|30_000" src/RevolutReader.Web/src/app src/RevolutReader.Web/src/components` finds no slow mark
 
 ## 6. [close] Slice 2 — A slow wake offers to try again after 45 seconds
 

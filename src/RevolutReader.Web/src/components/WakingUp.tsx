@@ -5,7 +5,7 @@ import { Button } from "./Button";
 import { useWaitClock } from "./waitClock";
 
 export interface WakingUpProps {
-  /** The first request has had no answer for 30 s: the slow variant, with "Zkusit znovu". */
+  /** The first request has had no answer for 45 s: the slow variant, with "Zkusit znovu". */
   slow: boolean;
   /** "Zkusit znovu" in the slow variant. */
   onRetry: () => void;
