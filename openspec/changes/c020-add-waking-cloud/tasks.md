@@ -39,15 +39,15 @@ Conventions for the run:
 
 ## 1. [acceptance] Acceptance tests
 
-- [ ] 1.1 Foundation, the test-writer's: `src/test/wakingCloud.ts` with `cloudDrawing()`. It finds the drawing on screen through its wrapper (`[data-waking-cloud] > svg`, design.md D3, § Public API sketch), or gives null, and has self-tests on a made-up wrapper. Verify: its tests pass
-- [ ] 1.2 Acceptance: app-shell / A sleeping server shows the waking-up screen after 1.5 seconds (frontend; rewritten: the new sentence, a 28 s wake). Verify: the test fails on the sentence
-- [ ] 1.3 Acceptance: app-shell / A slow wake offers to try again after 45 seconds (frontend; the 30 s scenario's test renamed and rewritten: no slow sentence at 44 s, the slow sentence and "Zkusit znovu" at 45 s, and the tap asks again). Verify: the test fails at 44 s; the traceability check finds no claim of the removed name
-- [ ] 1.4 Acceptance: app-shell / The waking-up screen shows the card waking the sleeping cloud (frontend; new: after 1.5 s, `cloudDrawing()` is after the sentence and before the bar; the status holds no image a screen reader meets). Verify: the test fails, no drawing
-- [ ] 1.5 Acceptance: app-shell / The cloud's story goes on when the wake turns slow (frontend; new: the server does not answer; the drawing at 1.5 s is the same element at 45 s, when the slow sentence shows). Verify: the test fails, no drawing
-- [ ] 1.6 Acceptance: app-shell / "Zkusit znovu" starts the cloud's story over (frontend; new: at 45 s, after the tap, `cloudDrawing()` is a new element). Verify: the test fails, no drawing
-- [ ] 1.7 Acceptance: app-shell / The cloud's story plays on the iPhone (manual; a new row, design.md D8: light mode; the knocks, the shake, the grey tint with its bolt at about 11–13 s, the alarm clock, the yawn, the facepalm; from 26 s the loop until the data). Verify: the row in `tests/manual-scenarios.md`; the traceability check counts it
-- [ ] 1.8 Acceptance: app-shell / In dark mode the cloud takes its dark colours (manual; a new row, D8). Verify: the row; the traceability check counts it
-- [ ] 1.9 Acceptance: app-shell / Under reduced motion the cloud stands still (manual; a new row, D8: Reduce Motion on, turned off again afterwards). Verify: the row; the traceability check counts it
+- [x] 1.1 Foundation, the test-writer's: `src/test/wakingCloud.ts` with `cloudDrawing()`. It finds the drawing on screen through its wrapper (`[data-waking-cloud] > svg`, design.md D3, § Public API sketch), or gives null, and has self-tests on a made-up wrapper. Verify: its tests pass
+- [x] 1.2 Acceptance: app-shell / A sleeping server shows the waking-up screen after 1.5 seconds (frontend; rewritten: the new sentence, a 28 s wake). Verify: the test fails on the sentence
+- [x] 1.3 Acceptance: app-shell / A slow wake offers to try again after 45 seconds (frontend; the 30 s scenario's test renamed and rewritten: no slow sentence at 44 s, the slow sentence and "Zkusit znovu" at 45 s, and the tap asks again). Verify: the test fails at 44 s; the traceability check finds no claim of the removed name
+- [x] 1.4 Acceptance: app-shell / The waking-up screen shows the card waking the sleeping cloud (frontend; new: after 1.5 s, `cloudDrawing()` is after the sentence and before the bar; the status holds no image a screen reader meets). Verify: the test fails, no drawing
+- [x] 1.5 Acceptance: app-shell / The cloud's story goes on when the wake turns slow (frontend; new: the server does not answer; the drawing at 1.5 s is the same element at 45 s, when the slow sentence shows). Verify: the test fails, no drawing
+- [x] 1.6 Acceptance: app-shell / "Zkusit znovu" starts the cloud's story over (frontend; new: at 45 s, after the tap, `cloudDrawing()` is a new element). Verify: the test fails, no drawing
+- [x] 1.7 Acceptance: app-shell / The cloud's story plays on the iPhone (manual; a new row, design.md D8: light mode; the knocks, the shake, the grey tint with its bolt at about 11–13 s, the alarm clock, the yawn, the facepalm; from 26 s the loop until the data). Verify: the row in `tests/manual-scenarios.md`; the traceability check counts it
+- [x] 1.8 Acceptance: app-shell / In dark mode the cloud takes its dark colours (manual; a new row, D8). Verify: the row; the traceability check counts it
+- [x] 1.9 Acceptance: app-shell / Under reduced motion the cloud stands still (manual; a new row, D8: Reduce Motion on, turned off again afterwards). Verify: the row; the traceability check counts it
 
 ## 2. [unit] Slice 1 — The sentence
 
