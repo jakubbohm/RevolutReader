@@ -69,8 +69,8 @@ Conventions for the run:
 
 ## 6. [close] Slice 2 — A slow wake offers to try again after 45 seconds
 
-- [ ] 6.1 The scenario's test passes. Verify: green, including app-shell / A slow wake offers to try again after 45 seconds
-- [ ] 6.2 Docs (design.md D9):
+- [x] 6.1 The scenario's test passes. Verify: green, including app-shell / A slow wake offers to try again after 45 seconds
+- [x] 6.2 Docs (design.md D9):
   - ADR-0006, a dated note under its 2026-11-20 measurement: the figures of 2026-11-28, the sentence and the 45 s mark, and #18 closed with the decision to keep scaling to zero;
   - `docs/software-factory/lessons.md` R-109: how to set the moment a waiting screen says "longer than usual", and how to measure the wait as the user sees it.
 

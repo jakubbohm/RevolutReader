@@ -142,3 +142,13 @@ Decided by the user, 2026-11-05:
   - The first transaction read on a fresh app: 2–3 s (about 0.9 s once the app is running).
 
   That is above the "Accepted" 20 s, so item 5's choice went to the owner: one replica always running (about $4–5 a month at the idle rate, up to about $14 if the app does not count as idle), a longer cool-down, or a bigger container (both free, but they save little). **The owner's decision: no change for now.** The owner is happy with it as it is; #18 stays open, labelled `postponed`, with the figures and the prices.
+
+- **2026-11-28, the wait measured again, as the user sees it ([#121](https://github.com/jakubbohm/RevolutReader/issues/121#issuecomment-7238692910)): about half a minute; the app keeps scaling to zero.** The measurement covered every app opening that woke the server in the workspace's 30 days: 41 openings. Each is timed from Azure's scale-out event (`KEDAScaleTargetActivated`) to the end of the later of the first balance and transaction reads (the app's request telemetry), so it includes the container's start, which the app's own request times miss:
+  - median 28.2 s, middle half 25.4–30.6 s, 9 in 10 under 35.7 s;
+  - every normal wait ended by 39 s; the slowest took 48.8 s, when Azure took 41 s to start the container.
+
+  What changed with it (c020 design.md D1, the owner's decisions of 2026-11-28):
+  - the waking-up screen says the first load takes "asi půl minuty" (about half a minute) instead of "asi 20 sekund", which all 41 waits exceeded;
+  - its slow variant, which offers "Zkusit znovu" (try again), appears after 45 s without an answer instead of 30 s, which 15 of the 41 normal waits passed. On this data only the 48.8 s wait would have seen it.
+
+  **[#18](https://github.com/jakubbohm/RevolutReader/issues/18) was closed on 2026-11-28 with the decision to keep scaling to zero.** Item 5's options stay as recorded above, with their prices, should the wait ever become unacceptable.
