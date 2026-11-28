@@ -409,12 +409,13 @@ function wakingUpScreen(): HTMLElement {
   return status;
 }
 
-/** Whether `element` stands below `other` in the order the screen reads. */
+/**
+ * Whether `element` stands below `other` in the order the screen reads, neither inside the other: a descendant also
+ * follows its ancestor, so only the bare "following" position counts.
+ */
 function standsBelow(element: Element, other: Element): boolean {
   return (
-    (other.compareDocumentPosition(element) &
-      Node.DOCUMENT_POSITION_FOLLOWING) !==
-    0
+    other.compareDocumentPosition(element) === Node.DOCUMENT_POSITION_FOLLOWING
   );
 }
 
