@@ -103,6 +103,38 @@ test("WakingUp keeps the same drawing element when slow turns true, and when it 
   );
 });
 
+// c020 design.md D5: "Zkusit znovu" starts the cloud's story over: WakingUp gives the drawing a new key, so React inserts
+// a new element, and calls onRetry. Here the variant stays slow after the tap, so only WakingUp itself can have put the
+// new drawing in.
+test('"Zkusit znovu" puts a new drawing element into the card, and then calls onRetry once', async () => {
+  let retries = 0;
+  render(
+    <WakingUp
+      slow={true}
+      onRetry={() => {
+        retries += 1;
+      }}
+    />,
+  );
+  const user = userEvent.setup();
+  const before = cloudDrawing();
+  expect(before, "the waking cloud's drawing").not.toBeNull();
+
+  await user.click(screen.getByRole("button", { name: "Zkusit znovu" }));
+
+  const afterTheTap = cloudDrawing();
+  expect(afterTheTap, "a drawing after the tap").not.toBeNull();
+  expect(
+    afterTheTap,
+    "a new drawing element, its story starting over",
+  ).not.toBe(before);
+  expect(
+    screen.getByRole("status").contains(afterTheTap),
+    "the new drawing is on the card",
+  ).toBe(true);
+  expect(retries, "onRetry called once").toBe(1);
+});
+
 // c019 design.md D9: the bar runs on the one wait clock (./waitClock.ts), `animate-wait-bar` with the document
 // timeline's phase set as its delay when it mounts, kept while it runs; the time is the kit's stand-in.
 test("WakingUp's bar runs animate-wait-bar with the delay set at mount", () => {
