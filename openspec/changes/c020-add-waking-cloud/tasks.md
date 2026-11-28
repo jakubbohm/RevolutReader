@@ -84,7 +84,7 @@ Conventions for the run:
 
 ## 8. [wiring] Slice 3 — The card's look
 
-- [ ] 8.1 `WakingUp` as design.md D4 and D6 describe:
+- [x] 8.1 `WakingUp` as design.md D4 and D6 describe:
   - the disc and the `Moon` import gone;
   - the order: title, sentence, drawing, bar, and in the slow variant "Zkusit znovu";
   - `pt-7 px-gutter pb-section`, `gap-2`, the bar `mt-1 mb-2`;
