@@ -24,7 +24,7 @@ test("The waking-up screen is announced as a status, with an indeterminate bar",
   ).not.toHaveAttribute("aria-valuenow");
 });
 
-// The slow variant (D2, spec app-shell: a slow wake offers to try again), from 30 s without an answer: its sentence, and
+// The slow variant (D2, spec app-shell: a slow wake offers to try again), from 45 s without an answer: its sentence, and
 // "Zkusit znovu", which asks the server again. The button's secondary look is the design's, not tested here.
 test('The slow waking-up screen offers "Zkusit znovu" as a secondary button', async () => {
   let retries = 0;
