@@ -113,7 +113,7 @@ Conventions for the run:
 
 ## 12. [unit] Slice 5 — A new story on "Zkusit znovu"
 
-- [ ] 12.1 "Zkusit znovu" puts a new drawing element into the card, and then calls `onRetry` once
+- [x] 12.1 "Zkusit znovu" puts a new drawing element into the card, and then calls `onRetry` once
 
 ## 13. [close] Slice 5 — "Zkusit znovu" starts the cloud's story over
 

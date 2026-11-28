@@ -1,6 +1,6 @@
 import * as Progress from "@radix-ui/react-progress";
 import { RefreshCw } from "lucide-react";
-import type { JSX } from "react";
+import { useState, type JSX } from "react";
 import { Button } from "./Button";
 import { WakingCloud } from "./WakingCloud";
 import { useWaitClock } from "./waitClock";
@@ -8,7 +8,7 @@ import { useWaitClock } from "./waitClock";
 export interface WakingUpProps {
   /** The first request has had no answer for 45 s: the slow variant, with "Zkusit znovu". */
   slow: boolean;
-  /** "Zkusit znovu" in the slow variant. */
+  /** "Zkusit znovu" in the slow variant, called after the cloud's story has been started over. */
   onRetry: () => void;
 }
 
@@ -25,6 +25,13 @@ export interface WakingUpProps {
  */
 export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
   const bar = useWaitClock<HTMLDivElement>(true);
+  // The cloud's story (c020 design.md D5): the drawing stays mounted when `slow` turns, so the story goes on; "Zkusit
+  // znovu" raises the counter, its key, so a new drawing is inserted and the story starts over, and then asks again.
+  const [story, setStory] = useState(0);
+  const retry = (): void => {
+    setStory((count) => count + 1);
+    onRetry();
+  };
 
   return (
     <div
@@ -38,7 +45,7 @@ export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
           ? "Trvá to déle než obvykle. Zkontroluj připojení, nebo to zkus znovu."
           : "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty."}
       </p>
-      <WakingCloud />
+      <WakingCloud key={story} />
       <Progress.Root
         value={null}
         aria-label="Probouzení serveru"
@@ -51,7 +58,7 @@ export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
       </Progress.Root>
       {slow ? (
         <div className="w-full">
-          <Button variant="secondary" block icon={RefreshCw} onClick={onRetry}>
+          <Button variant="secondary" block icon={RefreshCw} onClick={retry}>
             Zkusit znovu
           </Button>
         </div>
