@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import { documentTimeIs } from "../test/documentTimeline";
+import { cloudDrawing } from "../test/wakingCloud";
 import { WakingUp } from "./WakingUp";
 
 // The waking-up screen (design system WakingUp, c009 design.md D10): "Server se probouzí" and its sentence, announced as
@@ -47,6 +48,44 @@ test('The slow waking-up screen offers "Zkusit znovu" as a secondary button', as
   await user.click(screen.getByRole("button", { name: "Zkusit znovu" }));
   expect(retries).toBe(1);
 });
+
+// c020 design.md D6: the order is the title, the sentence, the drawing, the bar, in the normal and the slow variant. The
+// drawing is the one `WakingCloud` puts into the page, found by the kit's `cloudDrawing()`.
+test.each([
+  {
+    variant: "normal",
+    slow: false,
+    sentence:
+      "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty.",
+  },
+  {
+    variant: "slow",
+    slow: true,
+    sentence:
+      "Trvá to déle než obvykle. Zkontroluj připojení, nebo to zkus znovu.",
+  },
+])(
+  "WakingUp shows the drawing after its sentence and before its bar ($variant)",
+  ({ slow, sentence }) => {
+    render(<WakingUp slow={slow} onRetry={() => {}} />);
+
+    const status = screen.getByRole("status");
+    const drawing = cloudDrawing();
+    expect(drawing, "the waking cloud's drawing").not.toBeNull();
+    expect(status.contains(drawing), "the drawing is on the card").toBe(true);
+    const text = within(status).getByText(sentence);
+    const bar = within(status).getByRole("progressbar");
+
+    expect(
+      text.compareDocumentPosition(drawing!),
+      "the drawing comes after the sentence, outside it",
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(
+      drawing!.compareDocumentPosition(bar),
+      "the bar comes after the drawing, outside it",
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  },
+);
 
 // c019 design.md D9: the bar runs on the one wait clock (./waitClock.ts), `animate-wait-bar` with the document
 // timeline's phase set as its delay when it mounts, kept while it runs; the time is the kit's stand-in.
