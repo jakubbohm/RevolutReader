@@ -14,7 +14,7 @@ test("The waking-up screen is announced as a status, with an indeterminate bar",
   expect(within(status).getByText("Server se probouzí")).toBeInTheDocument();
   expect(
     within(status).getByText(
-      "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi 20 sekund.",
+      "Když ho chvíli nikdo nepoužívá, usne. První načtení trvá asi půl minuty.",
     ),
   ).toBeInTheDocument();
   const bar = within(status).getByRole("progressbar");
