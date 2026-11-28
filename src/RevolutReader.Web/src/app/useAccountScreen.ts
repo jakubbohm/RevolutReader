@@ -33,7 +33,11 @@ import {
 /** How long the first question may go unanswered before the screen says the server is waking (D2). */
 const WAKING_AFTER_MS = 1_500;
 
-/** How long it may go unanswered before the waking-up screen offers to try again (D2). */
+/**
+ * How long the first question may go unanswered before the waking-up screen offers to try again (D2): 45 s, from the
+ * wait measured on 2026-11-28 (c020 design.md D1; ADR-0006's note of that day). Every normal wait had its data by
+ * 39 s, and the first question is answered before the data, so the mark clears normal waits by a little over 6 s.
+ */
 const SLOW_AFTER_MS = 45_000;
 
 /**
