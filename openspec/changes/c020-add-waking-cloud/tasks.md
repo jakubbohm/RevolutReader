@@ -55,7 +55,7 @@ Conventions for the run:
 
 ## 3. [close] Slice 1 — A sleeping server shows the waking-up screen after 1.5 seconds
 
-- [ ] 3.1 The scenario's test passes. Verify: green, including app-shell / A sleeping server shows the waking-up screen after 1.5 seconds
+- [x] 3.1 The scenario's test passes. Verify: green, including app-shell / A sleeping server shows the waking-up screen after 1.5 seconds
 
 ## 4. [unit] Slice 2 — The slow mark
 
