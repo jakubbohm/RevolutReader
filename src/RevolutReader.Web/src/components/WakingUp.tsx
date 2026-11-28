@@ -8,7 +8,10 @@ import { useWaitClock } from "./waitClock";
 export interface WakingUpProps {
   /** The first request has had no answer for 45 s: the slow variant, with "Zkusit znovu". */
   slow: boolean;
-  /** "Zkusit znovu" in the slow variant, called after the cloud's story has been started over. */
+  /**
+   * "Zkusit znovu" in the slow variant. The same tap starts the cloud's story over, but the new drawing comes only with
+   * the next render, so inside this call the drawing is still the old one.
+   */
   onRetry: () => void;
 }
 
@@ -26,7 +29,8 @@ export interface WakingUpProps {
 export function WakingUp({ slow, onRetry }: WakingUpProps): JSX.Element {
   const bar = useWaitClock<HTMLDivElement>(true);
   // The cloud's story (c020 design.md D5): the drawing stays mounted when `slow` turns, so the story goes on; "Zkusit
-  // znovu" raises the counter, its key, so a new drawing is inserted and the story starts over, and then asks again.
+  // znovu" raises the counter, its key, and asks again in the same tap; the next render, which also carries the
+  // question's own state changes, inserts a new drawing, so the story starts over.
   const [story, setStory] = useState(0);
   const retry = (): void => {
     setStory((count) => count + 1);
