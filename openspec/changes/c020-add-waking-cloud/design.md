@@ -131,8 +131,8 @@ Three rows in `tests/manual-scenarios.md`, run on the owner's iPhone, in the Hom
 - **ADR-0006:** a dated note under its 2026-11-20 measurement. It gives the new figures; says the waking-up screen now says "asi půl minuty" and turns slow after 45 s; and records that #18 was closed on 2026-11-28 with the decision to keep scaling to zero.
 - **workflow.md § 8:**
   - **The copied files:** the waking cloud joins them. The bullet gives its path, says it is byte for byte the design system's file, put into the page inline, with its hash pinned by a test, and that its generator stays in the design system.
-  - **Proposed, the owner's call:** a row in "Where a change starts" for a design made in a Design of its own, as canvas B was. Claude Code reads it and writes the design-system prompt from it. Then come the two update prompts, and the change that builds it reads the design system, not the side canvas.
-- **`.claude/rules/design.md`:** the same row in its short form, if agreed.
+  - **Proposed, and declined by the owner (2026-11-28, in the apply):** a row in "Where a change starts" for a design made in a Design of its own, as canvas B was. Claude Code would read it and write the design-system prompt from it. Then would come the two update prompts, and the change that builds it would read the design system, not the side canvas. § 8 stays as it is.
+- **`.claude/rules/design.md`:** no change, since the row was declined.
 - **`docs/software-factory/lessons.md`:**
   - **R-7 gets two notes:** a design made in a canvas of its own enters the loop through the design-system prompt; a generated, animated drawing lives in the design system with its generator, and the app copies the generated file byte for byte, puts it into the page inline and pins its hash.
   - **A new R-109:** how to set the moment a waiting screen says "longer than usual". It comes from the measured spread of normal waits, above the slowest normal one with a margin, not from the typical wait. The wait is measured as the user sees it, from the platform's scale-out event to the last first read, because the server's own request times miss its start-up.
@@ -237,4 +237,4 @@ None new or changed.
 
 ## Open Questions
 
-None. The one proposal left to the owner, the § 8 row for a design made in a canvas of its own (D9), changes a doc, not what is built.
+None. The one proposal left to the owner, the § 8 row for a design made in a canvas of its own (D9), was declined on 2026-11-28, in the apply.
